@@ -27,7 +27,8 @@ p{max-width:340px;line-height:1.5;opacity:.9;margin:6px}
 .cls{display:flex;gap:8px;margin:8px;justify-content:center}.c{width:96px;padding:8px 4px;border-radius:12px;background:#1c1015;border:2px solid #4a2a35;font-size:12px}.c.sel{border-color:#fd6}.c b{font-size:30px;display:block}
 .up{display:flex;justify-content:space-between;align-items:center;width:300px;background:#1c1015;border:2px solid #4a2a35;border-radius:12px;padding:8px 12px;margin:5px}
 .up button{font-size:14px;padding:6px 12px}
-</style></head><body>
+</style><style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
+</head><body>
 <div id="hud"><div class="r"><span id="fl"></span><span id="lv"></span><span id="gd"></span></div><div id="hpb"><div id="hp"></div></div><div id="xpb"><div id="xp"></div></div></div>
 <canvas id="c"></canvas>
 <div id="log"></div>
