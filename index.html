@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="زنزانة الظلال — مشروع عربي في المتصفح (لعبة متصفح 2D / تفاعلية)">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -27,8 +27,66 @@ p{max-width:340px;line-height:1.5;opacity:.9;margin:6px}
 .cls{display:flex;gap:8px;margin:8px;justify-content:center}.c{width:96px;padding:8px 4px;border-radius:12px;background:#1c1015;border:2px solid #4a2a35;font-size:12px}.c.sel{border-color:#fd6}.c b{font-size:30px;display:block}
 .up{display:flex;justify-content:space-between;align-items:center;width:300px;background:#1c1015;border:2px solid #4a2a35;border-radius:12px;padding:8px 12px;margin:5px}
 .up button{font-size:14px;padding:6px 12px}
-.port{width:66px;height:66px;display:block;margin:0 auto 2px;position:static}#et{background:none;color:#ff5a5a;-webkit-text-fill-color:#ff5a5a}#lsbox{margin:14px auto 4px;font-size:13px;opacity:.85}#lsbox button,#pwa-install-btn{background:#2a1a22;color:#fff;border:1px solid #5a3040;border-radius:9px;padding:7px 12px;margin:2px}#hud{background:linear-gradient(180deg,#241318,#140d10);border-bottom:1px solid #4a2a35}#pad button{background:linear-gradient(180deg,#38222e,#24151e);box-shadow:0 3px 8px rgba(0,0,0,.5)}#pad button:active{background:#5a3040}.ov{background:radial-gradient(ellipse at 50% 18%,#33181e,#080406 62%)}</style><style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
+.port{width:66px;height:66px;display:block;margin:0 auto 2px;position:static}#et{background:none;color:#ff5a5a;-webkit-text-fill-color:#ff5a5a}#lsbox{margin:14px auto 4px;font-size:13px;opacity:.85}#lsbox button,#pwa-install-btn{background:#2a1a22;color:#fff;border:1px solid #5a3040;border-radius:9px;padding:7px 12px;margin:2px}#hud{background:linear-gradient(180deg,#241318,#140d10);border-bottom:1px solid #4a2a35}#pad button{background:linear-gradient(180deg,#38222e,#24151e);box-shadow:0 3px 8px rgba(0,0,0,.5)}#pad button:active{background:#5a3040}.ov{background:radial-gradient(ellipse at 50% 18%,#33181e,#080406 62%)}body:has(>#playhub-apk-banner) .ov{padding-top:88px!important}
+</style><style>/* simfix3-E: tap targets >=44px (round-3 #5) */button,[role="button"]{min-height:44px}</style>
 </head><body>
+<!-- playhub-apk-banner:v2 -->
+<style id="playhub-apk-style">
+#playhub-apk-banner{position:relative;z-index:2147483000;display:flex;align-items:stretch;gap:4px;
+ flex:none;width:100%;box-sizing:border-box;margin:0;
+ background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;font-family:system-ui,sans-serif;
+ padding:4px 6px;padding-top:calc(4px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#playhub-apk-banner a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:6px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;
+ line-height:1.25;text-align:center;border-radius:10px}
+#playhub-apk-banner a:active{background:rgba(255,255,255,.18)}
+#playhub-apk-banner button{flex:none;width:48px;min-height:48px;border:0;border-radius:10px;
+ background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="playhub-apk-banner" dir="rtl" role="region" aria-label="تثبيت التطبيق">
+<a href="https://mohamedelsayed16399-bit.github.io/shadow-dungeon-ar/apk/shadow-dungeon-ar.apk" download>📲 ثبّت التطبيق على موبايلك (APK)</a>
+<button type="button" aria-label="إخفاء شريط التثبيت">×</button>
+</div>
+<script id="playhub-apk-script">(function(){
+var B=document.getElementById('playhub-apk-banner');if(!B)return;
+function installed(){try{
+ if(sessionStorage.getItem('playhubInstalled')==='1')return true;
+ var cap=window.Capacitor;
+ if(cap&&((cap.isNativePlatform&&cap.isNativePlatform())||cap.Plugins))return true;
+ if(location.protocol==='capacitor:'||location.protocol==='file:')return true;
+ if(document.referrer.indexOf('android-app://')===0){sessionStorage.setItem('playhubInstalled','1');return true;}
+ if(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches)return true;
+ if(navigator.standalone)return true;
+}catch(e){}return false;}
+var shifted=[];
+function unshift(){shifted.forEach(function(el){try{el.style.translate=el.dataset.playhubPrevTranslate||'';delete el.dataset.playhubPrevTranslate;}catch(e){}});shifted=[];}
+function shiftFixed(){
+ var h=B.offsetHeight;if(!h)return;
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el===B||B.contains(el)||el.dataset.playhubPrevTranslate!==undefined)continue;
+  var cs;try{cs=getComputedStyle(el);}catch(e){continue;}
+  if(cs.position!=='fixed')continue;
+  var r=el.getBoundingClientRect();
+  if(r.width===0||r.height===0)continue;
+  if(r.width>=innerWidth*0.92&&r.height>=innerHeight*0.85)continue; /* كانفس/خلفية ملء الشاشة */
+  if(r.top<h&&r.bottom>0){el.dataset.playhubPrevTranslate=el.style.translate||'';
+   el.style.translate='0 '+h+'px';shifted.push(el);}
+ }
+}
+function dismiss(){try{sessionStorage.setItem('playhubApkDismissed','1');}catch(e){}
+ unshift();B.remove();var s=document.getElementById('playhub-apk-style');if(s)s.remove();}
+if(installed()||(function(){try{return sessionStorage.getItem('playhubApkDismissed')==='1';}catch(e){return false;}})()){B.remove();return;}
+B.querySelector('button').addEventListener('click',dismiss);
+try{var r0=B.getBoundingClientRect();
+ if(r0.top>0)B.style.marginTop=(-r0.top)+'px';
+ if(r0.left>0){B.style.marginLeft=(-r0.left)+'px';B.style.marginRight=(-(innerWidth-r0.right))+'px';B.style.width='auto';}
+}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shiftFixed);else shiftFixed();
+setTimeout(shiftFixed,600);setTimeout(shiftFixed,1800);
+})();</script>
+<!-- /playhub-apk-banner:v2 -->
+
 <div id="hud"><div class="r"><span id="fl"></span><span id="lv"></span><span id="gd"></span></div><div id="hpb"><div id="hp"></div></div><div id="xpb"><div id="xp"></div></div></div>
 <canvas id="c"></canvas>
 <div id="log"></div>
@@ -623,10 +681,4 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 </div>
 <script src="./install.js" defer></script>
 
-<!-- apk-install-btn:v1 -->
-<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
-<a href="https://mohamedelsayed16399-bit.github.io/shadow-dungeon-ar/apk/shadow-dungeon-ar.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
-<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
-</div>
-<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
 </body></html>
